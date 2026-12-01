@@ -49,7 +49,8 @@ Optional flags:
 - **Single-Camera Field of View:** When given a single-camera video, the system analyzes only the visible field of view and explicitly labels the HUD as `SINGLE-CAM FOV (VISIBLE VIEW ONLY)` without fabricating 360-degree unseen information.
 - **Relative Pixel Kinematics:** Speed and approach indicators are estimated in image/pixel coordinates (`px/s` and bounding-box expansion rate) because monocular video without camera intrinsics/extrinsics does not yield calibrated metric distances.
 - **Overhead / Top-Down Views:** COCO-pretrained YOLO models are predominantly trained on perspective views and may have lower recall on steep top-down bird's-eye segments.
-
+-Ego vehicle identification is not yet implemented reliably.
+-Detection accuracy may vary depending on video quality and visibility.
 
 ## Validation gate (run before the final render)
 `python main.py` now first runs a validation pass: detection + tracking + ego check over the whole video (no encoding), caches detections in `output/detections_cache.pkl`, and saves begin/middle/end preview frames of every shot to `output/preview/` with `validation_report.json`. If the ego car is not confirmed in a shot (never found, present <90% of frames, or position jumps), you are asked to click it; if still unconfirmed the run stops instead of labelling another car. Then the final video is rendered from the cached detections. Use `--validate-only` to stop after the preview.
