@@ -60,3 +60,6 @@ Optional flags:
 
 ## Validation gate (run before the final render)
 `python main.py` now first runs a validation pass: detection + tracking + ego check over the whole video (no encoding), caches detections in `output/detections_cache.pkl`, and saves begin/middle/end preview frames of every shot to `output/preview/` with `validation_report.json`. If the ego car is not confirmed in a shot (never found, present <90% of frames, or position jumps), you are asked to click it; if still unconfirmed the run stops instead of labelling another car. Then the final video is rendered from the cached detections. Use `--validate-only` to stop after the preview.
+# AI__Vehicle_Risk_Analysis
+AI-Based autonomous vehicle risk analysis using computer vision and video processing
+5d78f0bf7054728821d79d83671ea8296be57272
