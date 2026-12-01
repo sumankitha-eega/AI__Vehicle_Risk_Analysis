@@ -1,0 +1,3 @@
+{
+  "_comment": "Optional. Per shot index: polygon = [top-left, top-right, bottom-right, bottom-left] pixel corners of the road area to be split into LEFT/CENTER/RIGHT. Example (remove the underscore to use): \"_4\": {\"polygon\": [[300,40],[420,40],[520,440],[200,440]]}"
+}

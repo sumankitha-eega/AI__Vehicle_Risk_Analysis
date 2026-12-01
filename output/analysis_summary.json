@@ -1,0 +1,27 @@
+{
+  "input_video": "C:\\Users\\Administrator\\Desktop\\AI_Vehicle_Risk_Analysis\\input\\video.mp4",
+  "output_video": "C:\\Users\\Administrator\\Desktop\\AI_Vehicle_Risk_Analysis\\output\\annotated_video.mp4",
+  "resolution": "848x478",
+  "fps": 30.032,
+  "duration_sec": 49.664,
+  "frames_processed": 1491,
+  "audio_preserved": true,
+  "encoder_notes": "libx264 + ffmpeg audio mux",
+  "processing_time_sec": 415.19,
+  "scene_cuts_detected": 6,
+  "mean_zone_risks": {
+    "LEFT": 47.05,
+    "CENTER": 35.26,
+    "RIGHT": 45.42
+  },
+  "recommendation_counts": {
+    "LEFT": 328,
+    "CENTER": 765,
+    "RIGHT": 373,
+    "NO SAFE PATH IDENTIFIED": 25
+  },
+  "unique_tracks_seen": 390,
+  "mean_vehicles_per_frame": 7.06,
+  "mean_pedestrians_per_frame": 2.05,
+  "mean_obstacles_per_frame": 1.01
+}

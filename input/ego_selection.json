@@ -1,0 +1,3 @@
+{
+  "_comment": "Optional manual ego selection per shot index. {\"0\": {\"point\": [x, y]}} clicks on the ego car; {\"3\": {\"none\": true}} = no ego in that shot. Or run: python main.py --select-ego"
+}
