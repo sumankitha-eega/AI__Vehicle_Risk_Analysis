@@ -51,13 +51,6 @@ Optional flags:
 - **Overhead / Top-Down Views:** COCO-pretrained YOLO models are predominantly trained on perspective views and may have lower recall on steep top-down bird's-eye segments.
 
 
-## Update: ego vehicle and stable zones
-
-* **Ego vehicle** (`src/ego.py`): the white car in the middle of the road is labelled `EGO AUTONOMOUS VEHICLE` (identity `EGO-1`, violet box). It is chosen per shot from position (CENTER zone), white body colour, size and multi-frame tracking continuity - never from a confidence value. If evidence is ambiguous nothing is labelled and the shot is reported as "NOT IDENTIFIED"; fix it with `python main.py --select-ego` (click the car) or `input/ego_selection.json`.
-* **Stable zones** (`src/zones.py`): the video has 7 shots (hard cuts). Road geometry is computed once per shot before processing, from frames sampled across the shot, and is then frozen: straight edges, straight 1/3 dividers, identical on every frame. Detections, tracks and risk never touch it. `analysis_summary.json` reports `max_zone_boundary_shift_px_within_shot` (must be 0.0). Previews: `output/zone_preview/shot_N.jpg`. Override a shot with `input/zone_overrides.json`.
-* `--zone-mode stabilized` is experimental (it drifted off the road on the hairpin shot in testing); keep the default `static`.
-* Output layout: the original frame is untouched at native resolution; the info panel and banners are added around it, so the output is 1098x566.
-
 ## Validation gate (run before the final render)
 `python main.py` now first runs a validation pass: detection + tracking + ego check over the whole video (no encoding), caches detections in `output/detections_cache.pkl`, and saves begin/middle/end preview frames of every shot to `output/preview/` with `validation_report.json`. If the ego car is not confirmed in a shot (never found, present <90% of frames, or position jumps), you are asked to click it; if still unconfirmed the run stops instead of labelling another car. Then the final video is rendered from the cached detections. Use `--validate-only` to stop after the preview.
 # AI__Vehicle_Risk_Analysis
